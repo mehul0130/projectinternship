@@ -10,10 +10,14 @@ class CommentTreeSerializer(serializers.Serializer):
 
 class PostSerializer(serializers.ModelSerializer):
     comments = serializers.SerializerMethodField()
+    likes_count = serializers.IntegerField(
+    	source="like_set.count",
+    	read_only=True
+    )
 
     class Meta:
         model = Post
-        fields = ("id", "content", "comments")
+        fields = ("id", "content","likes_count", "comments")
 
     def get_comments(self, post):
         # ONE query for all comments of this post
